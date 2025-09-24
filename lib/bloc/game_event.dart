@@ -16,7 +16,12 @@ class CellTapped extends GameEvent {
   List<Object> get props => [index];
 }
 
-/// Reset the whole game to initial state
+/// Reset the whole board but keep scores
 class ResetGame extends GameEvent {
   const ResetGame();
+}
+
+/// Reset scores (X, O, Draw) to zero
+class ResetScores extends GameEvent {
+  const ResetScores();
 }

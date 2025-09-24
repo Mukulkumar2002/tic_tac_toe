@@ -6,6 +6,7 @@ class GameBloc extends Bloc<GameEvent, GameState> {
   GameBloc() : super(const GameState()) {
     on<CellTapped>(_onCellTapped);
     on<ResetGame>(_onResetGame);
+    on<ResetScores>(_onResetScores);
   }
 
   void _onCellTapped(CellTapped event, Emitter<GameState> emit) {
@@ -17,7 +18,6 @@ class GameBloc extends Bloc<GameEvent, GameState> {
 
     final winnerCombo = _findWinner(newBoard);
     if (winnerCombo != null) {
-      // Winner found
       final winner = state.currentPlayer;
       emit(state.copyWith(
         board: newBoard,
@@ -29,7 +29,6 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       return;
     }
 
-    // Draw
     if (!newBoard.contains('')) {
       emit(state.copyWith(
         board: newBoard,
@@ -39,18 +38,22 @@ class GameBloc extends Bloc<GameEvent, GameState> {
       return;
     }
 
-    // Continue game
     final next = state.currentPlayer == 'X' ? 'O' : 'X';
     emit(state.copyWith(board: newBoard, currentPlayer: next));
   }
 
   void _onResetGame(ResetGame event, Emitter<GameState> emit) {
-    // Reset the board only, keep scores
+    // Reset only the board, keep scores
     emit(GameState(
       xScore: state.xScore,
       oScore: state.oScore,
       drawScore: state.drawScore,
     ));
+  }
+
+  void _onResetScores(ResetScores event, Emitter<GameState> emit) {
+    // Reset board & scores
+    emit(const GameState());
   }
 
   List<int>? _findWinner(List<String> b) {
