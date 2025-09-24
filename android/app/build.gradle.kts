@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tic_tac_toe"
+    namespace = "com.lakra_mukul.tic_tac_toe"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
